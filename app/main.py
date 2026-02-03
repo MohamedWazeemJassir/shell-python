@@ -2,11 +2,14 @@ import sys
 
 
 def main():
-    # TODO: Uncomment the code below to pass the first stage
-    sys.stdout.write("$ ")
-    command = input()
-    print(f"{command}: command not found")
+    should_exit = True
+    while should_exit:
+        sys.stdout.write("$ ")
+        command = input()
+        if command=="exit":
+            should_exit =  False
+        else:
+            print(f"{command}: command not found")
 
 if __name__ == "__main__":
-    while True:
-        main()
+    main()
