@@ -8,6 +8,8 @@ def main():
         command = input()
         if command=="exit":
             should_exit =  False
+        elif command.startswith("echo"):
+            print(command.replace("echo ", ''))
         else:
             print(f"{command}: command not found")
 
