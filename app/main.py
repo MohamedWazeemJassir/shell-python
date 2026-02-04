@@ -1,22 +1,35 @@
 import sys
+import os
 
 BUILTIN_COMMANDS = ["echo", "type", "exit"]
+PATH = os.environ["PATH"]
 
+def find_path(file):
+    for path in os.environ["PATH"].split(os.pathsep):
+        if os.path.exists(os.path.join(path, file)):
+            return os.path.join(path, file)
+    return False
+
+def type_command(command):
+    if command in BUILTIN_COMMANDS:
+        print(f"{command} is a shell builtin")
+    else:
+        if find_path(command):
+            print(f"{command} is {find_path(command)}")
+        else:
+            print(f"{command} not found")
+        
 def main():
-    should_exit = True
-    while should_exit:
+    should_continue = True
+    while should_continue:
         sys.stdout.write("$ ")
         command = input()
         if command=="exit":
-            should_exit =  False
+            should_continue =  False
         elif command.startswith("echo "):
             print(command.replace("echo ", ''))
         elif command.startswith("type "):
-            command = command.replace("type ", "")
-            if command in BUILTIN_COMMANDS:
-                print(f"{command} is a shell builtin")
-            else:
-                print(f"{command} not found")
+            type_command(command.replace("type ", ""))
         else:
             print(f"{command}: command not found")
 
