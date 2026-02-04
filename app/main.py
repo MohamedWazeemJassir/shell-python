@@ -1,6 +1,6 @@
 import sys, os, subprocess
 
-BUILTIN_COMMANDS = ["echo", "type", "exit"]
+BUILTIN_COMMANDS = ["echo", "type", "exit", "pwd"]
 
 def find_exe(file):
     for path in os.environ["PATH"].split(os.pathsep):
@@ -25,6 +25,8 @@ def main():
         command = input()
         if command=="exit":
             should_continue = False
+        elif command=="pwd":
+            print(os.getcwd())
         elif find_exe(command.split()[0]):
             subprocess.run(command.split())
         elif command.startswith("echo "):
