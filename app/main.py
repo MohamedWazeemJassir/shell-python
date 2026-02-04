@@ -26,9 +26,7 @@ def main():
         if command=="exit":
             should_continue = False
         elif find_exe(command.split()[0]):
-            arg1 = command.split()[0]
-            arg2 = command.split()[1]
-            print(subprocess.run(arg1, arg2))
+            subprocess.run(command.split())
         elif command.startswith("echo "):
             print(command.replace("echo ", ''))
         elif command.startswith("type "):
