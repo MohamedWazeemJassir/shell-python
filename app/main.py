@@ -1,6 +1,6 @@
-import sys, os, subprocess
+import sys, os, subprocess, pathlib
 
-BUILTIN_COMMANDS = ["echo", "type", "exit", "pwd"]
+BUILTIN_COMMANDS = ["echo", "type", "exit", "pwd", "cd"]
 
 def find_exe(file):
     for path in os.environ["PATH"].split(os.pathsep):
@@ -28,11 +28,14 @@ def main():
         elif command=="pwd":
             print(os.getcwd())
         elif command.startswith("cd"):
-            new_dir = command.split()[1]
-            if os.path.exists(new_dir):
-                os.chdir(new_dir)
+            if command.split()[1] == "~":
+                os.chdir(pathlib.Path.home())
             else:
-                print(f"cd: {new_dir}: No such file or directory")
+                new_dir = command.split()[1]
+                if os.path.exists(new_dir):
+                    os.chdir(new_dir)
+                else:
+                    print(f"cd: {new_dir}: No such file or directory")
         elif find_exe(command.split()[0]):
             subprocess.run(command.split())
         elif command.startswith("echo "):
