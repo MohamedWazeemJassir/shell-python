@@ -31,7 +31,6 @@ def main():
             new_dir = command.split()[1]
             if os.path.exists(new_dir):
                 os.chdir(new_dir)
-                print(new_dir)
             else:
                 print(f"cd: {new_dir}: No such file or directory")
         elif find_exe(command.split()[0]):
